@@ -1,0 +1,20 @@
+FROM ubuntu:22.04
+
+
+RUN apt-get update && apt-get install -y \
+    python3 \
+    python3-pip \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+ARG SJP_VERSION=0.1.1
+
+RUN curl -fsSL https://github.com/MrDave/StaticJinjaPlus/archive/refs/tags/${SJP_VERSION}.tar.gz -o /tmp/sjp.tar.gz \
+    && tar -xzf /tmp/sjp.tar.gz -C /opt \
+    && rm /tmp/sjp.tar.gz
+
+WORKDIR /opt/StaticJinjaPlus-${SJP_VERSION}
+
+RUN pip install -r requirements.txt
+
+ENTRYPOINT ["python3", "main.py"]
